@@ -1,0 +1,90 @@
+name: Build Minecraft Mod Jars
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "arena/31d50ac6-sba-mod"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: "17"
+          distribution: "temurin"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build with Gradle
+        run: ./gradlew build --stacktrace
+
+      - name: Collect and verify built jars
+        run: |
+          mkdir -p release-jars
+          find fabric/build/libs forge/build/libs -maxdepth 1 -name '*.jar' \
+            ! -name '*-sources.jar' ! -name '*-javadoc.jar' ! -name '*-dev.jar' \
+            -exec cp -v {} release-jars/ \;
+          ls -lh release-jars/
+          sha256sum release-jars/*.jar
+
+          python3 - <<'PY'
+          import glob, json, tomllib, zipfile
+
+          jars = sorted(glob.glob("release-jars/*.jar"))
+          assert len(jars) == 2, f"Expected 2 jars (fabric + forge), got: {jars}"
+
+          for jar_path in jars:
+              print(f"\n=== Verifying {jar_path} ===")
+              with zipfile.ZipFile(jar_path) as z:
+                  names = set(z.namelist())
+                  assert any(n.endswith(".class") for n in names), "No .class files found!"
+                  assert "roundabout.refmap.json" in names, "Missing roundabout.refmap.json!"
+                  assert any(n.startswith("assets/roundabout/") for n in names), "Missing assets/roundabout/"
+                  assert any(n.startswith("data/roundabout/") for n in names), "Missing data/roundabout/"
+
+                  if "fabric" in jar_path:
+                      assert "fabric.mod.json" in names, "Missing fabric.mod.json!"
+                      raw_mod_json = z.read("fabric.mod.json").decode("utf-8")
+                      print("fabric.mod.json:\n" + raw_mod_json)
+                      try:
+                          meta = json.loads(raw_mod_json)
+                      except json.JSONDecodeError as e:
+                          print(f"WARNING: strict JSON parse failed ({e}), trying strict=False")
+                          meta = json.loads(raw_mod_json, strict=False)
+                      assert meta["id"] == "roundabout", f"Unexpected mod id: {meta['id']}"
+                      assert "roundabout.accesswidener" in names, "Missing roundabout.accesswidener!"
+                      assert "net/hydra/jojomod/RoundaboutFabric.class" in names, "Missing RoundaboutFabric.class!"
+                  elif "forge" in jar_path:
+                      assert "META-INF/mods.toml" in names, "Missing META-INF/mods.toml!"
+                      raw_toml = z.read("META-INF/mods.toml").decode("utf-8")
+                      print("META-INF/mods.toml:\n" + raw_toml)
+                      toml_data = tomllib.loads(raw_toml)
+                      assert toml_data["mods"][0]["modId"] == "roundabout"
+                      assert "META-INF/accesstransformer.cfg" in names, "Missing accesstransformer.cfg!"
+                      assert "net/hydra/jojomod/RoundaboutModForge.class" in names, "Missing RoundaboutModForge.class!"
+                  print(f"OK: {jar_path} ({len(names)} entries)")
+          PY
+
+      - name: Upload jars as workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: minecraft-mod-jars
+          path: release-jars/*.jar
+
+      - name: Publish jars as GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="roundabout-build-${{ github.run_number }}"
+          gh release create "$TAG" release-jars/*.jar \
+            --title "Roundabout 1.20.1 v3.7.4 (build ${{ github.run_number }})" \
+            --notes "Built Fabric and Forge jars for Minecraft 1.20.1 from commit ${{ github.sha }}" \
+            --target "${{ github.sha }}"
