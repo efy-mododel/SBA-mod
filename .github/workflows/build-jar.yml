@@ -37,6 +37,15 @@ jobs:
           name: Roundabout-Forge-1.20.1
           path: forge/build/libs/*.jar
 
+      - name: Verify the Spin feature is inside the jars
+        run: |
+          set -e
+          for jar in fabric/build/libs/Roundabout-fabric-*.jar forge/build/libs/Roundabout-forge-*.jar; do
+            case "$jar" in *-sources*|*-javadoc*) continue;; esac
+            echo "== $jar"
+            unzip -l "$jar" | grep -E "SteelBallEntity|SpinGeneralPowers|GyroNPC|SteelBallItem"
+          done
+
       - name: Create GitHub Release with the JARs
         env:
           GH_TOKEN: ${{ github.token }}
