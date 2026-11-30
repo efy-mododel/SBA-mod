@@ -57,17 +57,15 @@ jobs:
                       assert "fabric.mod.json" in names, "Missing fabric.mod.json!"
                       raw_mod_json = z.read("fabric.mod.json").decode("utf-8")
                       print("fabric.mod.json:\n" + raw_mod_json)
-                      strict_ok = True
-                      try:
-                          meta = json.loads(raw_mod_json)
-                      except json.JSONDecodeError as e:
-                          strict_ok = False
-                          print(f"WARNING: strict JSON parse failed ({e}), trying strict=False")
-                          meta = json.loads(raw_mod_json, strict=False)
+                      meta = json.loads(raw_mod_json)
                       assert meta["id"] == "roundabout", f"Unexpected mod id: {meta['id']}"
                       assert "roundabout.accesswidener" in names, "Missing roundabout.accesswidener!"
                       assert "net/hydra/jojomod/RoundaboutFabric.class" in names, "Missing RoundaboutFabric.class!"
-                      notes.append(f"- `{jar_path}`: {len(names)} entries, strict_json={strict_ok}")
+                      assert "net/hydra/jojomod/client/RoundaboutFabricClient.class" in names, "Missing RoundaboutFabricClient.class!"
+                      for m in ["roundabout.mixins.json", "roundabout.fabric.mixins.json", "roundabout.sodium.mixins.json"]:
+                          assert m in names, f"Missing {m}!"
+                          json.loads(z.read(m).decode("utf-8"))
+                      notes.append(f"- `{jar_path}`: {len(names)} entries, strict_json=True")
                   elif "forge" in jar_path:
                       assert "META-INF/mods.toml" in names, "Missing META-INF/mods.toml!"
                       raw_toml = z.read("META-INF/mods.toml").decode("utf-8")
