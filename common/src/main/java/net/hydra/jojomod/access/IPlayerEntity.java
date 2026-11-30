@@ -56,6 +56,9 @@ public interface IPlayerEntity {
     void roundabout$setPower(byte style);
     byte roundabout$getPower();
     void roundabout$setPowerWithPenalty(byte style);
+    /// Whether the player learned the Spin from Gyro Zeppeli
+    boolean sba$hasSpin();
+    void sba$setSpin(boolean spin);
 
     /// Zombie Fate's zombie silverfish count
     void rdbt$setZombieFish(int fish);

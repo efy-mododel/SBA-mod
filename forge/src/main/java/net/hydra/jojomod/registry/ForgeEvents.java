@@ -137,6 +137,7 @@ public class ForgeEvents {
         event.put(ForgeEntities.OVA_ENYA.get(), OVAEnyaNPC.createAttributes().build());
         event.put(ForgeEntities.ENYA.get(), OVAEnyaNPC.createAttributes().build());
         event.put(ForgeEntities.JOTARO.get(), JotaroNPC.createAttributes().build());
+        event.put(ForgeEntities.GYRO.get(), GyroNPC.createAttributes().build());
         event.put(ForgeEntities.KIRA4.get(), KiraPartFourNPC.createAttributes().build());
         event.put(ForgeEntities.PUCCI.get(), PucciNPC.createAttributes().build());
         event.put(ForgeEntities.AVDOL.get(), AvdolNPC.createAttributes().build());
@@ -231,6 +232,13 @@ public class ForgeEvents {
                 SpawnPlacements.Type.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 Butterfly::canSpawn,
+                SpawnPlacementRegisterEvent.Operation.OR
+        );
+        event.register(
+                ForgeEntities.GYRO.get(),
+                SpawnPlacements.Type.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                GyroNPC::checkGyroSpawnRules,
                 SpawnPlacementRegisterEvent.Operation.OR
         );
     }
@@ -476,6 +484,8 @@ public class ForgeEvents {
         ModItems.BODY_BAG = ForgeItems.BODY_BAG.get();
         ModItems.CREATIVE_BODY_BAG = ForgeItems.CREATIVE_BODY_BAG.get();
         ModItems.HARPOON = ForgeItems.HARPOON.get();
+        ModItems.STEEL_BALL = ForgeItems.STEEL_BALL.get();
+        ModItems.GYRO_SPAWN_EGG = ForgeItems.GYRO_SPAWN_EGG.get();
         ModItems.KNIFE = ForgeItems.KNIFE.get();
         ModItems.KNIFE_BUNDLE = ForgeItems.KNIFE_BUNDLE.get();
         ModItems.MATCH = ForgeItems.MATCH.get();
@@ -1186,6 +1196,8 @@ public class ForgeEvents {
         ModEntities.OVA_ENYA = ForgeEntities.OVA_ENYA.get();
         ModEntities.ENYA = ForgeEntities.ENYA.get();
         ModEntities.JOTARO = ForgeEntities.JOTARO.get();
+        ModEntities.GYRO = ForgeEntities.GYRO.get();
+        ModEntities.STEEL_BALL = ForgeEntities.STEEL_BALL.get();
         ModEntities.KIRA4 = ForgeEntities.KIRA4.get();
         ModEntities.PUCCI = ForgeEntities.PUCCI.get();
         ModEntities.DIO = ForgeEntities.DIO.get();

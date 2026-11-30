@@ -1,0 +1,21 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": {
+    "type": "forge:or",
+    "values": [
+      "minecraft:desert",
+      "minecraft:plains",
+      "minecraft:sunflower_plains",
+      "minecraft:snowy_plains",
+      "#minecraft:is_badlands",
+      "#minecraft:is_savanna",
+      "#minecraft:is_taiga"
+    ]
+  },
+  "spawners": {
+    "type": "roundabout:jojo_npc_gyro",
+    "weight": 2,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

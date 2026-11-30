@@ -17,6 +17,7 @@ import net.hydra.jojomod.event.powers.ModDamageTypes;
 import net.hydra.jojomod.event.powers.StandUser;
 import net.hydra.jojomod.fates.powers.AbilityScapeBasis;
 import net.hydra.jojomod.powers.GeneralPowers;
+import net.hydra.jojomod.powers.power_types.SpinGeneralPowers;
 import net.hydra.jojomod.powers.power_types.StandGeneralPowers;
 import net.hydra.jojomod.powers.power_types.VampireGeneralPowers;
 import net.hydra.jojomod.sound.ModSounds;
@@ -52,7 +53,7 @@ public enum PowerTypes {
     STAND(new StandGeneralPowers()),
     VAMPIRE(new VampireGeneralPowers()),
     HAMON(new GeneralPowers()),
-    SPIN(new GeneralPowers());
+    SPIN(new SpinGeneralPowers());
 
     public final GeneralPowers generalPowers;
 
@@ -234,6 +235,9 @@ public enum PowerTypes {
             boolean hasStand = user.roundabout$hasAStand();
             if (hasStand){
                 powerList.add(STAND);
+            }
+            if (((IPlayerEntity) pl).sba$hasSpin()) {
+                powerList.add(SPIN);
             }
         }
         return powerList;
@@ -614,6 +618,8 @@ public enum PowerTypes {
                 if (FateTypes.isVampire(pl)) {
                     return true;
                 }
+            } else if (bt == SPIN.ordinal()) {
+                return ((IPlayerEntity) pl).sba$hasSpin();
             }
         }
         return false;

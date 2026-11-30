@@ -88,6 +88,12 @@ public class ForgeEntities {
                             clientTrackingRange(10).
                             build(new ResourceLocation(Roundabout.MOD_ID, "jojo_npc_jotaro").toString())
             );
+    public static final RegistryObject<EntityType<GyroNPC>> GYRO =
+            ENTITY_TYPES.register("jojo_npc_gyro", () ->
+                    EntityType.Builder.of(GyroNPC::new, MobCategory.MISC).sized(0.6f, 1.8f).
+                            clientTrackingRange(10).
+                            build(new ResourceLocation(Roundabout.MOD_ID, "jojo_npc_gyro").toString())
+            );
     public static final RegistryObject<EntityType<KiraPartFourNPC>> KIRA4 =
             ENTITY_TYPES.register("jojo_npc_kira_part_four", () ->
                     EntityType.Builder.of(KiraPartFourNPC::new, MobCategory.MISC).sized(0.6f, 1.8f).
@@ -1089,6 +1095,12 @@ public class ForgeEntities {
                     EntityType.Builder.<IronBallEntity>of(IronBallEntity::new, MobCategory.MISC).sized(0.9f, 0.9f).
                             clientTrackingRange(6).
                             build(new ResourceLocation(Roundabout.MOD_ID, "iron_ball").toString())
+            );
+    public static final RegistryObject<EntityType<SteelBallEntity>> STEEL_BALL =
+            ENTITY_TYPES.register("steel_ball", () ->
+                    EntityType.Builder.<SteelBallEntity>of(SteelBallEntity::new, MobCategory.MISC).sized(0.5f, 0.5f).
+                            clientTrackingRange(6).
+                            build(new ResourceLocation(Roundabout.MOD_ID, "steel_ball").toString())
             );
     public static final RegistryObject<EntityType<ThrownObjectEntity>> THROWN_OBJECT =
             ENTITY_TYPES.register("thrown_object", () ->

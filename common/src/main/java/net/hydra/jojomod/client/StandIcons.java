@@ -399,6 +399,18 @@ public class StandIcons {
             "textures/gui/icons/powers/vampire/camo.png");
     public static final ResourceLocation DEFLECTION = new ResourceLocation(Roundabout.MOD_ID,
             "textures/gui/icons/powers/vampire/deflection.png");
+    public static final ResourceLocation SPIN_PUNCH = new ResourceLocation(Roundabout.MOD_ID,
+            "textures/gui/icons/powers/spin/spin_punch.png");
+    public static final ResourceLocation SPIN_GUARD = new ResourceLocation(Roundabout.MOD_ID,
+            "textures/gui/icons/powers/spin/spin_guard.png");
+    public static final ResourceLocation SPIN_THROW = new ResourceLocation(Roundabout.MOD_ID,
+            "textures/gui/icons/powers/spin/spin_throw.png");
+    public static final ResourceLocation SPIN_THROW_CHARGED = new ResourceLocation(Roundabout.MOD_ID,
+            "textures/gui/icons/powers/spin/spin_throw_charged.png");
+    public static final ResourceLocation GOLDEN_SPIN = new ResourceLocation(Roundabout.MOD_ID,
+            "textures/gui/icons/powers/spin/golden_spin.png");
+    public static final ResourceLocation SPIN_SELECT = new ResourceLocation(Roundabout.MOD_ID,
+            "textures/gui/icons/powers/spin/spin_select.png");
     public static final ResourceLocation HAIR_GRAB = new ResourceLocation(Roundabout.MOD_ID,
             "textures/gui/icons/powers/vampire/hair_grab.png");
     public static final ResourceLocation STAND_LEAP_WORLD = new ResourceLocation(Roundabout.MOD_ID,

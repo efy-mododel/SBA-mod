@@ -130,6 +130,9 @@ public abstract class PlayerEntity extends LivingEntity implements IPlayerEntity
     @Unique
     private static final EntityDataAccessor<Byte> ROUNDABOUT$POWERS = SynchedEntityData.defineId(Player.class,
             EntityDataSerializers.BYTE);
+    @Unique
+    private static final EntityDataAccessor<Byte> SBA$SPIN = SynchedEntityData.defineId(Player.class,
+            EntityDataSerializers.BYTE);
 
     @Unique
     private static final EntityDataAccessor<Integer> ROUNDABOUT$DODGE_TIME = SynchedEntityData.defineId(Player.class,
@@ -478,6 +481,22 @@ public abstract class PlayerEntity extends LivingEntity implements IPlayerEntity
                 }
             }
             this.getEntityData().set(ROUNDABOUT$POWERS, style);
+        }
+    }
+
+    @Unique
+    @Override
+    public boolean sba$hasSpin(){
+        if (((Player)(Object)this).getEntityData().hasItem(SBA$SPIN)) {
+            return this.entityData.get(SBA$SPIN) != 0;
+        }
+        return false;
+    }
+    @Unique
+    @Override
+    public void sba$setSpin(boolean spin){
+        if (((Player)(Object)this).getEntityData().hasItem(SBA$SPIN)) {
+            this.getEntityData().set(SBA$SPIN, spin ? (byte) 1 : (byte) 0);
         }
     }
 
@@ -1408,6 +1427,7 @@ public abstract class PlayerEntity extends LivingEntity implements IPlayerEntity
         compoundtag.putByte("widthFactor",roundabout$getWidthFactor());
         compoundtag.putByte("fate",roundabout$getFate());
         compoundtag.putByte("power",roundabout$getPower());
+        compoundtag.putBoolean("spinLearned",sba$hasSpin());
         compoundtag.putFloat("hairColorX",rdbt$getHairColorX());
         compoundtag.putFloat("hairColorY",rdbt$getHairColorY());
         compoundtag.putFloat("hairColorZ",rdbt$getHairColorZ());
@@ -1515,6 +1535,9 @@ public abstract class PlayerEntity extends LivingEntity implements IPlayerEntity
         }
         if (compoundtag2.contains("power")) {
             roundabout$setPower(compoundtag2.getByte("power"));
+        }
+        if (compoundtag2.contains("spinLearned")) {
+            sba$setSpin(compoundtag2.getBoolean("spinLearned"));
         }
         if (compoundtag2.contains("hairColorX")) {
             rdbt$setHairColorX(compoundtag2.getFloat("hairColorX"));
@@ -2166,6 +2189,7 @@ public abstract class PlayerEntity extends LivingEntity implements IPlayerEntity
             ((LivingEntity) (Object) this).getEntityData().define(ROUNDABOUT$TEAM_COLOR, (byte) 0);
             ((LivingEntity) (Object) this).getEntityData().define(ROUNDABOUT$FATE, (byte) 0);
             ((LivingEntity) (Object) this).getEntityData().define(ROUNDABOUT$POWERS, (byte) 0);
+            ((LivingEntity) (Object) this).getEntityData().define(SBA$SPIN, (byte) 0);
             ((LivingEntity) (Object) this).getEntityData().define(ROUNDABOUT$IS_BLINDED, false);
             ((LivingEntity) (Object) this).getEntityData().define(ROUNDABOUT$HAIR_COLOR, new Rotations(rdbt$hairColorX,rdbt$hairColorY,rdbt$hairColorZ));
         }

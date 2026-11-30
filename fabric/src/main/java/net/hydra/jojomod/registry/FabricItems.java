@@ -251,6 +251,7 @@ public class FabricItems {
     public static Item SCISSORS = registerItem("scissors", new ScissorItem(Tiers.IRON, 0F, -1.6F, new Item.Properties()));
     public static Item SACRIFICIAL_DAGGER = registerItem("sacrificial_dagger", new SacrificialDaggerItem(Tiers.IRON, 0.5F, -1.9F, new Item.Properties()));
     public static Item HARPOON = registerItem("harpoon", new HarpoonItem((new Item.Properties()).durability(250)));
+    public static Item STEEL_BALL = registerItem("steel_ball", new SteelBallItem(new Item.Properties()));
 
     public static Item BOWLER_HAT = registerItem("bowler_hat", new BowlerHatItem(Tiers.IRON, 0F, -1.6F, new Item.Properties()));
 
@@ -551,6 +552,8 @@ public class FabricItems {
             0x8fbbdd, 0xe89e4d, new Item.Properties()));
     public static final Item BUTTERFLY_SPAWN_EGG = registerItem("butterfly_spawn_egg", new SpawnEggItem(FabricEntities.BUTTERFLY,
             0x95caff, 0xe880c6, new Item.Properties()));
+    public static final Item GYRO_SPAWN_EGG = registerItem("gyro_spawn_egg", new SpawnEggItem(FabricEntities.GYRO,
+            0xd8c69a, 0x7a2a1e, new Item.Properties()));
 
     public static final Potion HEX_POTION =
             Registry.register(BuiltInRegistries.POTION, new ResourceLocation(Roundabout.MOD_ID, "roundabout.hex"),
@@ -606,6 +609,7 @@ public class FabricItems {
                         entries.accept(BODY_BAG);
                         entries.accept(CREATIVE_BODY_BAG);
                         entries.accept(HARPOON);
+                        entries.accept(STEEL_BALL);
                         entries.accept(BOWLER_HAT);
                         entries.accept(KNIFE);
                         entries.accept(KNIFE_BUNDLE);
@@ -630,6 +634,7 @@ public class FabricItems {
                         entries.accept(ANUBIS_GUARDIAN_SPAWN_EGG);
                         entries.accept(ZOMBIE_MINION_SPAWN_EGG);
                         entries.accept(SNAKE_SPAWN_EGG);
+                        entries.accept(GYRO_SPAWN_EGG);
                         entries.accept(PIRANHA_SPAWN_EGG);
                         entries.accept(BUTTERFLY_SPAWN_EGG);
                         entries.accept(COFFEE_GUM);
@@ -1153,6 +1158,8 @@ public class FabricItems {
         ModItems.BODY_BAG = BODY_BAG;
         ModItems.CREATIVE_BODY_BAG = CREATIVE_BODY_BAG;
         ModItems.HARPOON = HARPOON;
+        ModItems.STEEL_BALL = STEEL_BALL;
+        ModItems.GYRO_SPAWN_EGG = GYRO_SPAWN_EGG;
         ModItems.BOWLER_HAT = BOWLER_HAT;
         ModItems.HAIRSPRAY = HAIRSPRAY;
         ModItems.KNIFE = KNIFE;

@@ -631,6 +631,9 @@ public class ForgeItems {
     public static final RegistryObject<Item> HARPOON = addToTab(ITEMS.register("harpoon",
             () -> new HarpoonItem((new Item.Properties()).durability(250))
     ));
+    public static final RegistryObject<Item> STEEL_BALL = addToTab(ITEMS.register("steel_ball",
+            () -> new SteelBallItem(new Item.Properties())
+    ));
     public static final RegistryObject<Item> BOWLER_HAT = addToTab(ITEMS.register("bowler_hat",
             () -> new BowlerHatItem(Tiers.IRON, 0F, -1.6F, new Item.Properties())
     ));
@@ -844,6 +847,9 @@ public class ForgeItems {
     public static final RegistryObject<ForgeSpawnEggItem> BUTTERFLY_SPAWN_EGG = addToTab(ITEMS.register("butterfly_spawn_egg",
             () -> new ForgeSpawnEggItem(ForgeEntities.BUTTERFLY,
                     0x95caff, 0xe880c6, new Item.Properties())));
+    public static final RegistryObject<ForgeSpawnEggItem> GYRO_SPAWN_EGG = addToTab(ITEMS.register("gyro_spawn_egg",
+            () -> new ForgeSpawnEggItem(ForgeEntities.GYRO,
+                    0xd8c69a, 0x7a2a1e, new Item.Properties())));
     public static final RegistryObject<Potion> HEX_POTION = POTIONS.register("roundabout.hex",
             () -> new Potion(new MobEffectInstance(ForgeEffects.HEX.get(), 9600, 0)));
     public static final RegistryObject<Potion> HEX_POTION_EXTENDED = POTIONS.register("roundabout.long_hex",

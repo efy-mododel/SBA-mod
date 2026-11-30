@@ -1,0 +1,38 @@
+name: Build JAR
+
+on:
+  push:
+    branches: [arena/760f14bc-sba-mod]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Build with Gradle
+        run: ./gradlew build --no-daemon --stacktrace
+
+      - name: Upload Fabric JAR
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Roundabout-Fabric-1.20.1
+          path: fabric/build/libs/*.jar
+
+      - name: Upload Forge JAR
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Roundabout-Forge-1.20.1
+          path: forge/build/libs/*.jar

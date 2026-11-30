@@ -38,6 +38,8 @@ public class ModEntities {
     public static EntityType<TerrierEntity> TERRIER_DOG;
     public static EntityType<FalconEntity> FALCON;
     public static EntityType<Snake> SNAKE;
+    public static EntityType<GyroNPC> GYRO;
+    public static EntityType<SteelBallEntity> STEEL_BALL;
     public static EntityType<Piranha> PIRANHA;
     public static EntityType<Butterfly> BUTTERFLY;
     public static EntityType<Zombiefish> ZOMBIEFISH;

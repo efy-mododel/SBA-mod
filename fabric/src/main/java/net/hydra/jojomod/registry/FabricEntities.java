@@ -109,6 +109,13 @@ public class FabricEntities {
                         EntityType.Builder.of(JotaroNPC::new, MobCategory.MISC).
                                 sized(0.6f, 1.8f).clientTrackingRange(10).build(Roundabout.MOD_ID+":jojo_npc_jotaro")
                 );
+        public static final EntityType<GyroNPC> GYRO =
+                Registry.register(
+                        BuiltInRegistries.ENTITY_TYPE,
+                        new ResourceLocation(Roundabout.MOD_ID, "jojo_npc_gyro"),
+                        EntityType.Builder.of(GyroNPC::new, MobCategory.MISC).
+                                sized(0.6f, 1.8f).clientTrackingRange(10).build(Roundabout.MOD_ID+":jojo_npc_gyro")
+                );
     public static final EntityType<KiraPartFourNPC> KIRA4 =
             Registry.register(
                     BuiltInRegistries.ENTITY_TYPE,
@@ -1272,6 +1279,13 @@ public class FabricEntities {
                     EntityType.Builder.<IronBallEntity>of(IronBallEntity::new, MobCategory.MISC).
                             sized(0.9f, 0.9f).clientTrackingRange(6).build(Roundabout.MOD_ID+":iron_ball")
             );
+    public static final EntityType<SteelBallEntity> STEEL_BALL =
+            Registry.register(
+                    BuiltInRegistries.ENTITY_TYPE,
+                    new ResourceLocation(Roundabout.MOD_ID, "steel_ball"),
+                    EntityType.Builder.<SteelBallEntity>of(SteelBallEntity::new, MobCategory.MISC).
+                            sized(0.5f, 0.5f).clientTrackingRange(6).build(Roundabout.MOD_ID+":steel_ball")
+            );
         public static final EntityType<ThrownObjectEntity> THROWN_OBJECT =
                 Registry.register(
                         BuiltInRegistries.ENTITY_TYPE,
@@ -1695,6 +1709,7 @@ public class FabricEntities {
                 ModEntities.BOMB_PLANTED_SPECTRAL_ARROW = BOMB_PLANTED_SPECTRAL_ARROW;
                 ModEntities.BOMB_PLANTED_ENDERPEARL = BOMB_PLANTED_ENDERPEARL;
                 ModEntities.IRON_BALL = IRON_BALL;
+                ModEntities.STEEL_BALL = STEEL_BALL;
                 ModEntities.PW_METEOR = PW_METEOR;
                 ModEntities.PW_BIG_METEOR = PW_BIG_METEOR;
                 ModEntities.COLD_TWISTER = COLD_TWISTER;
@@ -1746,6 +1761,7 @@ public class FabricEntities {
                 ModEntities.OVA_ENYA = OVA_ENYA;
                 ModEntities.ENYA = ENYA;
                 ModEntities.JOTARO = JOTARO;
+                ModEntities.GYRO = GYRO;
                 ModEntities.KIRA4 = KIRA4;
                 ModEntities.PUCCI = PUCCI;
                 ModEntities.AVDOL = AVDOL;
@@ -1799,6 +1815,7 @@ public class FabricEntities {
                 FabricDefaultAttributeRegistry.register(OVA_ENYA, OVAEnyaNPC.createAttributes());
                 FabricDefaultAttributeRegistry.register(ENYA, OVAEnyaNPC.createAttributes());
                 FabricDefaultAttributeRegistry.register(JOTARO, JotaroNPC.createAttributes());
+                FabricDefaultAttributeRegistry.register(GYRO, GyroNPC.createAttributes());
                 FabricDefaultAttributeRegistry.register(KIRA4, KiraPartFourNPC.createAttributes());
                 FabricDefaultAttributeRegistry.register(PUCCI, PucciNPC.createAttributes());
                 FabricDefaultAttributeRegistry.register(AVDOL, AvdolNPC.createAttributes());
@@ -1994,6 +2011,17 @@ public class FabricEntities {
         );
 
         /*Spawn Placement rules*/
+        SpawnPlacements.register(ModEntities.GYRO, SpawnPlacements.Type.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, GyroNPC::checkGyroSpawnRules);
+        /*Gyro appears in the deserts and near villages of the open country*/
+        BiomeModifications.addSpawn(
+                BiomeSelectors.includeByKey(Biomes.DESERT, Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.SNOWY_PLAINS)
+                        .or(BiomeSelectors.tag(BiomeTags.IS_BADLANDS))
+                        .or(BiomeSelectors.tag(BiomeTags.IS_SAVANNA))
+                        .or(BiomeSelectors.tag(BiomeTags.IS_TAIGA)),
+                MobCategory.CREATURE,
+                ModEntities.GYRO, 2, 1, 1
+        );
         SpawnPlacements.register(ModEntities.TERRIER_DOG, SpawnPlacements.Type.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, TerrierEntity::canSpawn);
         SpawnPlacements.register(ModEntities.SNAKE, SpawnPlacements.Type.ON_GROUND,

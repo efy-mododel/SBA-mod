@@ -2213,5 +2213,21 @@
   "text.roundabout.vampire.coffin_occupied": "棺桶は使用中です",
   "text.roundabout.vampire.coffin_cant_sleep": "日中もしくは雷雨の時以外眠ることができません",
   "text.roundabout.vampire.coffin_too_far": "棺桶から離れすぎているため眠ることができません",
-  "text.roundabout.vampire.coffin_obstructed": "棺桶は塞がれています"
+  "text.roundabout.vampire.coffin_obstructed": "棺桶は塞がれています",
+  "ability.roundabout.spin_punch": "Spin Punch",
+  "ability.roundabout.spin_punch.desc": "A punch driven by the Spin. Hits much harder than a normal punch.",
+  "ability.roundabout.spin_guard": "Steel Guard",
+  "ability.roundabout.spin_guard.desc": "Brace yourself, channeling the Spin to endure blows.",
+  "ability.roundabout.spin_throw": "Spin Throw",
+  "ability.roundabout.spin_throw.desc": "Hurl a spinning steel ball at your foes. The ball drops to the ground and can be picked up again.",
+  "ability.roundabout.spin_throw_charged": "Charged Spin",
+  "ability.roundabout.spin_throw_charged.desc": "Channel rotation before the throw. Launches a shot that pierces straight through enemies.",
+  "ability.roundabout.golden_spin": "Golden Spin",
+  "ability.roundabout.golden_spin.desc": "Unleash the ultimate rotation in every direction, hurting and knocking back everything around you.",
+  "item.roundabout.steel_ball": "Steel Ball",
+  "item.roundabout.gyro_spawn_egg": "Gyro Zeppeli Spawn Egg",
+  "entity.roundabout.jojo_npc_gyro": "Gyro Zeppeli",
+  "message.roundabout.gyro_learned_spin": "Gyro Zeppeli taught you the Spin! Switch your power to feel it.",
+  "message.roundabout.gyro_already_knows": "You have already learned the Spin.",
+  "message.roundabout.gyro_not_enough_emeralds": "Gyro demands %s emeralds for the lesson."
 }

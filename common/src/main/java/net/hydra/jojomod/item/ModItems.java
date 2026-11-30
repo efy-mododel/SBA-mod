@@ -203,6 +203,8 @@ public class ModItems {
     public static Item TOTEM_OF_DOOM;
 
     public static Item HARPOON;
+    public static Item STEEL_BALL;
+    public static Item GYRO_SPAWN_EGG;
     public static Item SCISSORS;
     public static Item SACRIFICIAL_DAGGER;
     public static Item BOWLER_HAT;

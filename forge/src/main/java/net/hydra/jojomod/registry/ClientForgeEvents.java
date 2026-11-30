@@ -200,6 +200,7 @@ public class ClientForgeEvents {
         event.registerEntityRenderer(ForgeEntities.BOMB_PLANTED_SPECTRAL_ARROW.get(), BombPlantedArrowRenderer::new);
         event.registerEntityRenderer(ForgeEntities.BOMB_PLANTED_ENDERPEARL.get(), ThrownItemRenderer::new);
         event.registerEntityRenderer(ForgeEntities.IRON_BALL.get(), IronBallRenderer::new);
+        event.registerEntityRenderer(ForgeEntities.STEEL_BALL.get(), SteelBallRenderer::new);
         event.registerEntityRenderer(ForgeEntities.CROSSFIRE_HURRICANE.get(), CrossfireHurricaneRenderer::new);
         event.registerEntityRenderer(ForgeEntities.LIFE_TRACKER.get(), LifeTrackerRenderer::new);
         event.registerEntityRenderer(ForgeEntities.STAND_FIREBALL.get(), StandFireballRenderer::new);
@@ -246,6 +247,7 @@ public class ClientForgeEvents {
         event.registerEntityRenderer(ForgeEntities.OVA_ENYA.get(), VisageBasisRenderer::new);
         event.registerEntityRenderer(ForgeEntities.ENYA.get(), VisageBasisRenderer::new);
         event.registerEntityRenderer(ForgeEntities.JOTARO.get(), VisageBasisRenderer::new);
+        event.registerEntityRenderer(ForgeEntities.GYRO.get(), VisageBasisRenderer::new);
         event.registerEntityRenderer(ForgeEntities.KIRA4.get(), VisageBasisRenderer::new);
         event.registerEntityRenderer(ForgeEntities.PUCCI.get(), VisageBasisRenderer::new);
         event.registerEntityRenderer(ForgeEntities.AVDOL.get(), VisageBasisRenderer::new);
