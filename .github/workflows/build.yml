@@ -24,7 +24,9 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Build with Gradle
-        run: ./gradlew build --stacktrace
+        run: |
+          chmod +x gradlew
+          ./gradlew build --stacktrace
 
       - name: Collect and verify built jars
         run: |
@@ -33,7 +35,7 @@ jobs:
             ! -name '*-sources.jar' ! -name '*-javadoc.jar' ! -name '*-dev.jar' \
             -exec cp -v {} release-jars/ \;
           ls -lh release-jars/
-          sha256sum release-jars/*.jar
+          sha256sum release-jars/*.jar > release-notes.txt
 
           python3 - <<'PY'
           import glob, json, tomllib, zipfile
@@ -41,6 +43,7 @@ jobs:
           jars = sorted(glob.glob("release-jars/*.jar"))
           assert len(jars) == 2, f"Expected 2 jars (fabric + forge), got: {jars}"
 
+          notes = []
           for jar_path in jars:
               print(f"\n=== Verifying {jar_path} ===")
               with zipfile.ZipFile(jar_path) as z:
@@ -54,14 +57,17 @@ jobs:
                       assert "fabric.mod.json" in names, "Missing fabric.mod.json!"
                       raw_mod_json = z.read("fabric.mod.json").decode("utf-8")
                       print("fabric.mod.json:\n" + raw_mod_json)
+                      strict_ok = True
                       try:
                           meta = json.loads(raw_mod_json)
                       except json.JSONDecodeError as e:
+                          strict_ok = False
                           print(f"WARNING: strict JSON parse failed ({e}), trying strict=False")
                           meta = json.loads(raw_mod_json, strict=False)
                       assert meta["id"] == "roundabout", f"Unexpected mod id: {meta['id']}"
                       assert "roundabout.accesswidener" in names, "Missing roundabout.accesswidener!"
                       assert "net/hydra/jojomod/RoundaboutFabric.class" in names, "Missing RoundaboutFabric.class!"
+                      notes.append(f"- `{jar_path}`: {len(names)} entries, strict_json={strict_ok}")
                   elif "forge" in jar_path:
                       assert "META-INF/mods.toml" in names, "Missing META-INF/mods.toml!"
                       raw_toml = z.read("META-INF/mods.toml").decode("utf-8")
@@ -70,7 +76,11 @@ jobs:
                       assert toml_data["mods"][0]["modId"] == "roundabout"
                       assert "META-INF/accesstransformer.cfg" in names, "Missing accesstransformer.cfg!"
                       assert "net/hydra/jojomod/RoundaboutModForge.class" in names, "Missing RoundaboutModForge.class!"
+                      notes.append(f"- `{jar_path}`: {len(names)} entries, valid_toml=True")
                   print(f"OK: {jar_path} ({len(names)} entries)")
+
+          with open("release-notes.txt", "a") as f:
+              f.write("\nVerification:\n" + "\n".join(notes) + "\n")
           PY
 
       - name: Upload jars as workflow artifacts
@@ -84,7 +94,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="roundabout-build-${{ github.run_number }}"
+          {
+            echo "Built Fabric and Forge jars for Minecraft 1.20.1 from commit ${{ github.sha }}"
+            echo ""
+            echo "SHA256:"
+            cat release-notes.txt
+          } > final-notes.txt
           gh release create "$TAG" release-jars/*.jar \
             --title "Roundabout 1.20.1 v3.7.4 (build ${{ github.run_number }})" \
-            --notes "Built Fabric and Forge jars for Minecraft 1.20.1 from commit ${{ github.sha }}" \
+            --notes-file final-notes.txt \
             --target "${{ github.sha }}"
