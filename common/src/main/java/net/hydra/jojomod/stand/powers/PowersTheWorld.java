@@ -123,6 +123,18 @@ public class PowersTheWorld extends TWAndSPSharedPowers {
     public int getMaxGuardPoints(){
         return ClientNetworking.getAppropriateConfig().theWorldSettings.theWorldGuardPoints;
     }
+    /** Over Heaven: time stop lasts 30 seconds, +5 seconds per 10 stand experience. */
+    @Override
+    public int getExtraTimeStopTicks() {
+        if (((StandUser) this.self).roundabout$getStandSkin() != TheWorldEntity.OVER_HEAVEN
+                || !(this.self instanceof Player PE)) {
+            return 0;
+        }
+        int exp = ((IPlayerEntity) PE).roundabout$getStandExp();
+        int seconds = 30 + 5 * (exp / 10);
+        return seconds * 20;
+    }
+
     /** Shift+right-click with a Stand Arrow evolves The World into Over Heaven. */
     @Override
     public boolean hasAnimeEvolution() {
