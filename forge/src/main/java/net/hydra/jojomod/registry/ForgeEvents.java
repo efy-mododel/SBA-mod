@@ -708,6 +708,8 @@ public class ForgeEvents {
         ModItems.HAYATO_KAWAJIRI_MASK = ForgeItems.HAYATO_KAWAJIRI_MASK.get();
 
         ModItems.IRON_BALL_CROSSBOW = ForgeItems.IRON_BALL_CROSSBOW.get();
+        ModItems.STEEL_BALL = ForgeItems.STEEL_BALL.get();
+        ModItems.SPIN_BOOK = ForgeItems.SPIN_BOOK.get();
 
         ModBlocks.GINKGO_LOG = ForgeBlocks.GINKGO_LOG.get();
         ModBlocks.GINKGO_PLANKS = ForgeBlocks.GINKGO_PLANKS.get();

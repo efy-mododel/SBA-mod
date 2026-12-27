@@ -6096,6 +6096,19 @@
   "hud.jjf.burst_4": "ОЧЕРЕДЬ ПО 4",
   "hud.jjf.burst_5": "ОЧЕРЕДЬ ПО 5",
   "hud.jjf.burst_6": "ОЧЕРЕДЬ ПО 6",
-  "hud.roundabout.air_pressure": "ДАВЛЕНИЕ ВОЗДУХА: %s%%"
+  "hud.roundabout.air_pressure": "ДАВЛЕНИЕ ВОЗДУХА: %s%%",
+  "item.roundabout.steel_ball": "Стальной шар",
+  "item.roundabout.steel_ball.charge": "Стальной шар: %1$s/%2$s",
+  "item.roundabout.spin_book": "Книга Спина",
+  "item.roundabout.spin_book.info": "Прочтите, чтобы получить опыт стенда",
+  "gui.roundabout.gyro_dialogue.title": "Джайро Цеппели",
+  "gui.roundabout.gyro_dialogue.greeting": "\"Чувствуешь? Шар катится туда, куда ведёт твоя воля.\"",
+  "gui.roundabout.gyro_dialogue.reply_1": "Покажи мне Спин",
+  "gui.roundabout.gyro_dialogue.reply_2": "Для чего стальной шар?",
+  "gui.roundabout.gyro_dialogue.reply_3": "Мне не интересно",
+  "gui.roundabout.gyro_dialogue.answer_1": "\"Нажми правую кнопку мыши три раза подряд, и он полетит.\"",
+  "gui.roundabout.gyro_dialogue.answer_2": "\"Он бьёт как пуля и крутится сквозь всё, во что врезается.\"",
+  "gui.roundabout.gyro_dialogue.answer_3": "\"Тогда держись подальше. Шар не ждёт.\"",
+  "gui.roundabout.gyro_dialogue.close": "Закрыть"
 
 }

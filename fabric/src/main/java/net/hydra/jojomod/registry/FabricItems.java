@@ -271,6 +271,8 @@ public class FabricItems {
     public static Item PISTOL_AMMO = registerItem("pistol_ammo", new PistolAmmoItem(new Item.Properties().stacksTo(64)));
 
     public static Item IRON_BALL_CROSSBOW = registerItem("iron_ball_crossbow", new IronBallCrossbowItem(new Item.Properties().stacksTo(1).durability(565)));
+    public static Item STEEL_BALL = registerItem("steel_ball", new SteelBallItem(new Item.Properties().stacksTo(1)));
+    public static Item SPIN_BOOK = registerItem("spin_book", new SpinBookItem(new Item.Properties().stacksTo(16)));
 
     public static Item ULTRAVIOLET_BLASTER = registerItem("ultraviolet_blaster", new UltravioletBlasterItem(new Item.Properties().stacksTo(1).durability(UltravioletBlasterItem.durability)));
 
@@ -587,6 +589,8 @@ public class FabricItems {
                         entries.accept(LUCK_UPGRADE);
                         entries.accept(LUCK_SWORD);
                         entries.accept(IRON_BALL_CROSSBOW);
+                        entries.accept(STEEL_BALL);
+                        entries.accept(SPIN_BOOK);
                         entries.accept(WOODEN_GLAIVE);
                         entries.accept(STONE_GLAIVE);
                         entries.accept(IRON_GLAIVE);
@@ -1213,6 +1217,8 @@ public class FabricItems {
         ModItems.ROAD_ROLLER = ROAD_ROLLER;
         ModItems.METEORITE_INGOT = METEORITE_INGOT;
         ModItems.IRON_BALL_CROSSBOW = IRON_BALL_CROSSBOW;
+        ModItems.STEEL_BALL = STEEL_BALL;
+        ModItems.SPIN_BOOK = SPIN_BOOK;
         ModItems.LOCACACA_PIT = LOCACACA_PIT;
         ModItems.SNAKE_SKIN = SNAKE_SKIN;
         ModItems.SNAKE_SKIN_BOOTS = SNAKE_SKIN_BOOTS;

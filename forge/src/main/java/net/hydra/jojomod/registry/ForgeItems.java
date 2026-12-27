@@ -581,6 +581,12 @@ public class ForgeItems {
     public static final RegistryObject<Item> IRON_BALL_CROSSBOW = addToTab(ITEMS.register("iron_ball_crossbow",
             () -> new IronBallCrossbowItem(new Item.Properties().stacksTo(1).durability(565))
     ));
+    public static final RegistryObject<Item> STEEL_BALL = addToTab(ITEMS.register("steel_ball",
+            () -> new SteelBallItem(new Item.Properties().stacksTo(1))
+    ));
+    public static final RegistryObject<Item> SPIN_BOOK = addToTab(ITEMS.register("spin_book",
+            () -> new SpinBookItem(new Item.Properties().stacksTo(16))
+    ));
     public static final RegistryObject<Item> WOODEN_GLAIVE = addToTab(ITEMS.register("wooden_glaive",
             () -> new GlaiveItem(Tiers.WOOD, 4F, -2.9F, new Item.Properties(),4)
     ));
