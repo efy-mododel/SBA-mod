@@ -3990,6 +3990,14 @@ public class MainUtil {
                     }
                 }
             }
+        } else if (context == PacketDataIndex.SINGLE_BYTE_STAND_EVOLVE) {
+            if (player != null && ((StandUser) player).roundabout$getStandPowers().hasAnimeEvolution()) {
+                ItemStack main = player.getMainHandItem();
+                int slot = (main.is(ModItems.STAND_ARROW) || main.is(ModItems.STAND_BEETLE_ARROW))
+                        ? player.getInventory().selected
+                        : 40;
+                ((StandUser) player).roundabout$getStandPowers().tryAnimeEvolution(slot);
+            }
         } else if (context == PacketDataIndex.SINGLE_BYTE_DESUMMON) {
             if (player != null) {
                 StandUser user = ((StandUser) player);

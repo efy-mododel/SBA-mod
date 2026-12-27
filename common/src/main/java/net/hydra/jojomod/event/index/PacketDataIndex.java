@@ -55,6 +55,8 @@ public class PacketDataIndex {
     public static final byte SINGLE_BYTE_GLAIVE_START_SOUND = 1;
     public static final byte SINGLE_BYTE_ITEM_STOP_SOUND = 2;
     public static final byte SINGLE_BYTE_STAND_ARROW_START_SOUND = 3;
+    /** Shift+right-click with a Stand Arrow: evolve the stand into its anime form. */
+    public static final byte SINGLE_BYTE_STAND_EVOLVE = 38;
     public static final byte SINGLE_BYTE_SCOPE = 4;
     public static final byte SINGLE_BYTE_SCOPE_OFF = 5;
     public static final byte SINGLE_BYTE_FORWARD_BARRAGE = 6;

@@ -64,6 +64,13 @@ public class StandArrowItem extends RoundaboutArrowItem {
         if (!($$3.getDamageValue() >= $$3.getMaxDamage())) {
             CompoundTag tag = $$3.isEmpty() ? null : $$3.getTagElement("StandDisc");
             CompoundTag tag2 = tag != null ? tag.getCompound("DiscItem") : null;
+            if ($$1.isCrouching() && tag2 == null
+                    && ((StandUser) $$1).roundabout$getStandPowers().hasAnimeEvolution()) {
+                if ($$0.isClientSide()) {
+                    C2SPacketUtil.trySingleBytePacket(PacketDataIndex.SINGLE_BYTE_STAND_EVOLVE);
+                }
+                return InteractionResultHolder.success($$3);
+            }
             if (tag2 != null) {
                 if ($$1.isCrouching() && !ConfigManager.getAdvancedConfig().standArrowSecondaryPoolv9.isEmpty()) {
                     int reroll = ClientNetworking.getAppropriateConfig().itemSettings.levelsToRerollStandWithArrow;

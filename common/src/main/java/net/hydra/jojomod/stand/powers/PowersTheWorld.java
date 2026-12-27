@@ -123,6 +123,54 @@ public class PowersTheWorld extends TWAndSPSharedPowers {
     public int getMaxGuardPoints(){
         return ClientNetworking.getAppropriateConfig().theWorldSettings.theWorldGuardPoints;
     }
+    /** Over Heaven: time stop lasts 30 seconds, +5 seconds per 10 stand experience. */
+    @Override
+    public int getExtraTimeStopTicks() {
+        if (((StandUser) this.self).roundabout$getStandSkin() != TheWorldEntity.OVER_HEAVEN
+                || !(this.self instanceof Player PE)) {
+            return 0;
+        }
+        int exp = ((IPlayerEntity) PE).roundabout$getStandExp();
+        int seconds = 30 + 5 * (exp / 10);
+        return seconds * 20;
+    }
+
+    /** Shift+right-click with a Stand Arrow evolves The World into Over Heaven. */
+    @Override
+    public boolean hasAnimeEvolution() {
+        return true;
+    }
+
+    @Override
+    public boolean tryAnimeEvolution(int slot) {
+        if (!(this.self instanceof ServerPlayer PE)) {
+            return false;
+        }
+        StandUser user = (StandUser) PE;
+        if (user.roundabout$getStandSkin() == TheWorldEntity.OVER_HEAVEN) {
+            PE.displayClientMessage(Component.translatable("leveling.roundabout.the_world_already_evolved")
+                    .withStyle(ChatFormatting.RED), true);
+            return false;
+        }
+        ItemStack arrow = PE.getInventory().getItem(slot);
+        if (!arrow.is(ModItems.STAND_ARROW) && !arrow.is(ModItems.STAND_BEETLE_ARROW)) {
+            return false;
+        }
+        arrow.shrink(1);
+        PE.getInventory().setChanged();
+        IPlayerEntity ipe = (IPlayerEntity) PE;
+        ipe.roundabout$setUnlockedBonusSkin(true);
+        user.roundabout$setStandSkin(TheWorldEntity.OVER_HEAVEN);
+        ServerLevel level = (ServerLevel) PE.level();
+        level.playSound(null, PE.getX(), PE.getY(), PE.getZ(),
+                ModSounds.THE_WORLD_OVER_HEAVEN_EVENT, PE.getSoundSource(), 2.0F, 1.0F);
+        level.sendParticles(ParticleTypes.END_ROD, PE.getX(), PE.getY() + PE.getEyeHeight(), PE.getZ(),
+                10, 0.5, 0.5, 0.5, 0.2);
+        PE.displayClientMessage(Component.translatable("unlock_skin.roundabout.the_world.over_heaven"), true);
+        user.roundabout$summonStand(level, true, false);
+        return true;
+    }
+
     @Override
     public Vec3 getTSColor(){
         byte skin = ((StandUser) self).roundabout$getStandSkin();

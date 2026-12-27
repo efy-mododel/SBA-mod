@@ -147,6 +147,8 @@ public class ModItems {
     public static Item ROAD_ROLLER;
 
     public static Item IRON_BALL_CROSSBOW;
+    public static Item STEEL_BALL;
+    public static Item SPIN_BOOK;
 
     public static Item GINKGO_LOG;
     public static Item GINKGO_PLANKS;

@@ -1143,6 +1143,9 @@ public class TWAndSPSharedPowers extends BlockGrabPreset{
 
     public int maxChargedTSTicks = 20;
 
+    /** Extra ticks added to a player's time stop when it starts. Override it if your stand extends time stop. */
+    public int getExtraTimeStopTicks() { return 0; }
+
     /**Charge up Time Stop*/
     @Override
     public boolean tryIntPower(int move, boolean forced, int chargeTime){
@@ -1466,6 +1469,12 @@ public class TWAndSPSharedPowers extends BlockGrabPreset{
                         }
                     }
                     addEXP(3+(Math.max(1,(int)(this.getChargedTSTicks()/10))));
+                    int bonusTicks = getExtraTimeStopTicks();
+                    if (bonusTicks > 0 && this.getSelf() instanceof Player) {
+                        this.setChargedTSTicks(this.getChargedTSTicks() + bonusTicks);
+                        this.maxChargedTSTicks += bonusTicks;
+                        this.maxChargeTSTime += bonusTicks;
+                    }
                     ((TimeStop) this.getSelf().level()).addTimeStoppingEntity(this.getSelf());
                     if (this.getSelf() instanceof Player) {
                         S2CPacketUtil.sendIntPowerDataPacket(((ServerPlayer) this.getSelf()), PowerIndex.SPECIAL, maxChargeTSTime);

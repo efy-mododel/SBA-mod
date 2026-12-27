@@ -1886,6 +1886,9 @@ public class ClientUtil {
     public static void openModificationVisageUI(ItemStack visage, int slot){
         Minecraft.getInstance().setScreen(new ModificationVisageScreen(visage, slot));
     }
+    public static void openGyroDialogueScreen(){
+        Minecraft.getInstance().setScreen(new net.hydra.jojomod.client.gui.GyroDialogueScreen());
+    }
     public static void openHairspryUI(){
         Minecraft.getInstance().setScreen(new HairColorChangeScreen());
     }
