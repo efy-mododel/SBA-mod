@@ -2255,6 +2255,23 @@ public class PowersGoldExperience extends BlockGrabPreset {
 
     @Override public boolean shouldStandArrowShake() { return isPossibleToRequiem() && canUseRequiem(); }
 
+    @Override
+    public boolean hasAnimeEvolution() { return true; }
+
+    @Override
+    public boolean tryAnimeEvolution(int slot) {
+        if (!(this.self instanceof Player PE) || this.self.level().isClientSide()) {
+            return false;
+        }
+        if (activePower != PowerIndex.NONE || !canUseRequiem() || !isPossibleToRequiem()) {
+            PE.displayClientMessage(Component.translatable("leveling.roundabout.requiem_failed")
+                    .withStyle(ChatFormatting.RED), true);
+            return false;
+        }
+        ((StandUser) this.self).roundabout$tryIntPower(REQUIEM, true, slot);
+        return true;
+    }
+
     public boolean canUseRequiem() {
         return canExecuteMoveWithLevel(getMaxLevel());
     }

@@ -266,6 +266,15 @@ public class StandPowers extends AbilityScapeBasis {
      *   and Killer Queen (Bites the Dust)
      */
     public boolean canUseStandArrow() { return false; }
+
+    /** Override if this stand has an anime evolution that Shift+right-click with a Stand Arrow can trigger.
+     * (e.g. Golden Experience -> Requiem) */
+    public boolean hasAnimeEvolution() { return false; }
+
+    /** Server side. Attempts the anime evolution; slot is the inventory slot of the held Stand Arrow.
+     * Returns true when the evolution started. */
+    public boolean tryAnimeEvolution(int slot) { return false; }
+
     public boolean shouldStandArrowShake() { return false; }
 
     /** called when the standArrow is used (and the method above is true),
