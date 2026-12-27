@@ -6109,6 +6109,7 @@
   "gui.roundabout.gyro_dialogue.answer_1": "\"Нажми правую кнопку мыши три раза подряд, и он полетит.\"",
   "gui.roundabout.gyro_dialogue.answer_2": "\"Он бьёт как пуля и крутится сквозь всё, во что врезается.\"",
   "gui.roundabout.gyro_dialogue.answer_3": "\"Тогда держись подальше. Шар не ждёт.\"",
-  "gui.roundabout.gyro_dialogue.close": "Закрыть"
+  "gui.roundabout.gyro_dialogue.close": "Закрыть",
+  "leveling.roundabout.the_world_already_evolved": "За Ворлд уже эволюционировал в Over Heaven."
 
 }

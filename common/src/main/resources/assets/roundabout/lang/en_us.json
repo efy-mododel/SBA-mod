@@ -6256,6 +6256,7 @@
   "gui.roundabout.gyro_dialogue.answer_1": "\"Right-click three times in quick succession and it flies.\"",
   "gui.roundabout.gyro_dialogue.answer_2": "\"It strikes like a bullet and spins through what it hits.\"",
   "gui.roundabout.gyro_dialogue.answer_3": "\"Then keep your distance. The ball doesn't wait.\"",
-  "gui.roundabout.gyro_dialogue.close": "Close"
+  "gui.roundabout.gyro_dialogue.close": "Close",
+  "leveling.roundabout.the_world_already_evolved": "The World has already evolved into Over Heaven."
 
 }
